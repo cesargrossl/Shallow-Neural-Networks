@@ -50,9 +50,9 @@ plt.show()
 def shallow_1_1_3(x, activation_fn, phi_0,phi_1,phi_2,phi_3, theta_10, theta_11, theta_20, theta_21, theta_30, theta_31):
   # TODO Replace the code below to compute the three initial lines
   # from the theta parameters (i.e. implement equations at bottom of figure 3.3a-c).  These are the preactivations
-  pre_1 = np.zeros_like(x)
-  pre_2 = np.zeros_like(x)
-  pre_3 = np.zeros_like(x)
+  pre_1 = theta_10 + theta_11 * x
+  pre_2 = theta_20 + theta_21 * x
+  pre_3 = theta_30 + theta_31 * x
 
   # Pass these through the ReLU function to compute the activations as in
   # figure 3.3 d-f
@@ -62,13 +62,13 @@ def shallow_1_1_3(x, activation_fn, phi_0,phi_1,phi_2,phi_3, theta_10, theta_11,
 
   # TODO Replace the code below to weight the activations using phi1, phi2 and phi3
   # To create the equivalent of figure 3.3 g-i
-  w_act_1 = np.zeros_like(x)
-  w_act_2 = np.zeros_like(x)
-  w_act_3 = np.zeros_like(x)
+  w_act_1 = phi_1 * act_1
+  w_act_2 = phi_2 * act_2
+  w_act_3 = phi_3 * act_3
 
   # TODO Replace the code below to combining the weighted activations and add
   # phi_0 to create the output as in figure 3.3 j
-  y = np.zeros_like(x)
+  y = phi_0 + w_act_1 + w_act_2 + w_act_3
 
   # Return everything we have calculated
   return y, pre_1, pre_2, pre_3, act_1, act_2, act_3, w_act_1, w_act_2, w_act_3
@@ -138,22 +138,39 @@ $\phi_0 = -0.3; \phi_1 = 2.0; \phi_2 = -1.0; \phi_3 = 7.0$
 
 # TODO
 # 1. Predict what effect changing phi_0 will have on the network.
-
+phi_0 = -0.1
 # 2. Predict what effect multiplying phi_1, phi_2, phi_3 by 0.5 would have.  Check if you are correct
-
+phi_0 = -0.3; phi_1 = 2.0; phi_2 = -1.0; phi_3 = 7.0
+phi_1,phi_2,phi_3 = 0.5*phi_1,0.5*phi_2,0.5*phi_3
 # 3. Predict what effect multiplying phi_1 by -1 will have.  Check if you are correct.
+phi_0 = -0.3; phi_1 = -2.0; phi_2 = -1.0; phi_3 = 7.0
 
 # 4. Predict what effect setting theta_20 to -1.2 will have.  Check if you are correct.
-
+theta_10 =  0.3 ; theta_11 = -1.0
+theta_20 = -1.0  ; theta_21 = 2.0
+theta_30 = -0.5  ; theta_31 = 0.65
+phi_0 = -0.3; phi_1 = 2.0; phi_2 = -1.0; phi_3 = 7.0
 # 5. Change the parameters so that there are only two "joints" (including outside the range of the plot)
 # There are actually three ways to do this. See if you can figure them all out
-
+theta_10 =  0.3 ; theta_11 = -1.0
+theta_20 = -1.0  ; theta_21 = 2.0
+theta_30 = -0.5  ; theta_31 = 0.65
+phi_0 = -0.3; phi_1 = 2.0; phi_2 = -1.0; phi_3 = 0
 # 6. With the original parameters, the second line segment is flat (i.e. has slope zero)
 # How could you change theta_10 so that all of the segments have non-zero slopes
-
+theta_10 =  0.6 ; theta_11 = -1.0
+theta_20 = -1.0  ; theta_21 = 2.0
+theta_30 = -0.5  ; theta_31 = 0.65
+phi_0 = -0.3; phi_1 = 2.0; phi_2 = -1.0; phi_3 = 7
 # 7. What do you predict would happen if you multiply theta_20 and theta21 by 0.5, and phi_2 by 2.0?
 # Check if you are correct.
+theta_10 =  0.3 ; theta_11 = -1.0
+theta_20 = -1.0  ; theta_21 = 2.0
+theta_30 = -0.5  ; theta_31 = 0.65
+phi_0 = -0.3; phi_1 = 2.0; phi_2 = -1.0; phi_3 = 7
 
+theta_20,theta_21 = theta_20*0.5,theta_21*0.5
+phi_2 *= 2.0
 # 8. What do you predict would happen if you multiply theta_20 and theta21 by -0.5, and phi_2 by -2.0?
 # Check if you are correct.
 
@@ -188,7 +205,7 @@ def least_squares_loss(y_train, y_predict):
   # differences between the real values of y and the predicted values from the model f[x_i,phi]
   # (see figure 2.2 of the book)
   # you will need to use the function np.sum
-  loss = 0
+  loss = np.sum((y_train - y_predict)**2)
 
   return loss
 

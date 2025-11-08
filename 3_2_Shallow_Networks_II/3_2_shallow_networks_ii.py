@@ -60,9 +60,9 @@ def shallow_2_1_3(x1,x2, activation_fn, phi_0,phi_1,phi_2,phi_3, theta_10, theta
                   theta_12, theta_20, theta_21, theta_22, theta_30, theta_31, theta_32):
   # TODO Replace the lines below to compute the three initial linear functions
   # (figure 3.8a-c) from the theta parameters.  These are the preactivations
-  pre_1 = np.zeros_like(x1)
-  pre_2 = np.zeros_like(x1)
-  pre_3 = np.zeros_like(x1)
+  pre_1 = theta_10 + theta_11 * x1 + theta_12 * x2
+  pre_2 = theta_20 + theta_21 * x1 + theta_22 * x2
+  pre_3 = theta_30 + theta_31 * x1 + theta_32 * x2
 
   # Pass these through the ReLU function to compute the activations as in
   # figure 3.8 d-f
@@ -72,13 +72,13 @@ def shallow_2_1_3(x1,x2, activation_fn, phi_0,phi_1,phi_2,phi_3, theta_10, theta
 
   # TODO Replace the code below to weight the activations using phi1, phi2 and phi3
   # To create the equivalent of figure 3.8 g-i
-  w_act_1 = np.zeros_like(x1)
-  w_act_2 = np.zeros_like(x1)
-  w_act_3 = np.zeros_like(x1)
+  w_act_1 = phi_1 * act_1
+  w_act_2 = phi_2 * act_2
+  w_act_3 = phi_3 * act_3
 
   # TODO Replace the code below to combing the weighted activations and add
   # phi_0 to create the output as in figure 3.8j
-  y = np.zeros_like(x1)
+  y = phi_0 + w_act_1 + w_act_2 + w_act_3
 
   # Return everything we have calculated
   return y, pre_1, pre_2, pre_3, act_1, act_2, act_3, w_act_1, w_act_2, w_act_3
@@ -142,20 +142,24 @@ def shallow_2_2_3(x1,x2, activation_fn, phi_10,phi_11,phi_12,phi_13, phi_20,phi_
                   theta_12, theta_20, theta_21, theta_22, theta_30, theta_31, theta_32):
 
   # TODO -- write this function -- replace the dummy code below
-  pre_1 = np.zeros_like(x1)
-  pre_2 = np.zeros_like(x1)
-  pre_3 = np.zeros_like(x1)
-  act_1 = np.zeros_like(x1)
-  act_2 = np.zeros_like(x1)
-  act_3 = np.zeros_like(x1)
-  w_act_11 = np.zeros_like(x1)
-  w_act_12 = np.zeros_like(x1)
-  w_act_13 = np.zeros_like(x1)
-  w_act_21 = np.zeros_like(x1)
-  w_act_22 = np.zeros_like(x1)
-  w_act_23 = np.zeros_like(x1)
-  y1 = np.zeros_like(x1)
-  y2 = np.zeros_like(x1)
+  pre_1 = theta_10 + theta_11 * x1 + theta_12 * x2
+  pre_2 = theta_20 + theta_21 * x1 + theta_22 * x2
+  pre_3 = theta_30 + theta_31 * x1 + theta_32 * x2
+    
+  act_1 = activation_fn(pre_1)
+  act_2 = activation_fn(pre_2)
+  act_3 = activation_fn(pre_3)
+
+  w_act_11 = phi_11 * act_1
+  w_act_12 = phi_12 * act_2
+  w_act_13 = phi_13 * act_3
+    
+  w_act_21 = phi_21 * act_1
+  w_act_22 = phi_22 * act_2
+  w_act_23 = phi_23 * act_3
+
+  y1 = phi_10 + w_act_11 + w_act_12 + w_act_13
+  y2 = phi_20 + w_act_21 + w_act_22 + w_act_23
 
 
   # Return everything we have calculated
